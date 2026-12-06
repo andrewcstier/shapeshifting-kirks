@@ -46,13 +46,9 @@
 
   /* Carousel */
   .board { margin: 0 auto; padding: 20px 16px 36px; }
-  .board h2 {
-    font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
-    text-align: center; color: var(--muted); margin-bottom: 16px;
-  }
   .stage { position: relative; display: flex; align-items: center; justify-content: center; }
   .frame {
-    width: min(100%, 760px, calc((100svh - 260px) * 0.8)); min-width: min(100%, 320px);
+    width: min(100%, 1140px, calc((100svh - 260px) * 1.2)); min-width: min(100%, 480px);
     aspect-ratio: 4 / 5; overflow: hidden; background: #3a281c; position: relative;
   }
   .frame img {
@@ -115,7 +111,6 @@
 </header>
 
 <main class="board">
-  <h2>The Kirk Board</h2>
   <div class="stage">
     <div class="frame" id="frame">
       <button class="arrow prev" aria-label="Previous Kirk">&#8249;</button>
