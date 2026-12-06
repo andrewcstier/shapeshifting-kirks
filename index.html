@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #111;
-    --muted: #8a8a8a;
-    --line: #e6e6e6;
-    --bg: #fff;
+    --ink: #f3e9dc;
+    --muted: #b39f88;
+    --line: #4a3628;
+    --bg: #2b1d14;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--ink); }
@@ -45,15 +45,15 @@
   nav a.active { border-bottom: 2px solid var(--ink); }
 
   /* Carousel */
-  .board { max-width: 1100px; margin: 0 auto; padding: 32px 16px 48px; }
+  .board { margin: 0 auto; padding: 20px 16px 36px; }
   .board h2 {
     font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
-    text-align: center; color: var(--muted); margin-bottom: 24px;
+    text-align: center; color: var(--muted); margin-bottom: 16px;
   }
   .stage { position: relative; display: flex; align-items: center; justify-content: center; }
   .frame {
-    width: min(460px, 100%); aspect-ratio: 4 / 5; overflow: hidden; background: #f3f3f3;
-    position: relative;
+    width: min(100%, 760px, calc((100svh - 260px) * 0.8)); min-width: min(100%, 320px);
+    aspect-ratio: 4 / 5; overflow: hidden; background: #3a281c; position: relative;
   }
   .frame img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -61,26 +61,20 @@
   }
   .frame img.show { opacity: 1; }
   .arrow {
-    background: none; border: none; cursor: pointer; color: var(--ink);
-    font-size: 40px; font-weight: 300; line-height: 1; padding: 12px 18px;
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    background: rgba(43, 29, 20, 0.55); border: none; cursor: pointer; color: var(--ink);
+    font-size: 44px; font-weight: 300; line-height: 1; padding: 14px 18px;
     font-family: 'Inter', sans-serif;
   }
-  .arrow:hover { color: var(--muted); }
-  .caption { text-align: center; margin-top: 22px; }
-  .caption .name {
-    font-size: clamp(20px, 4vw, 26px); font-weight: 600; letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  .caption .role {
-    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--muted); margin-top: 8px;
-  }
+  .arrow:hover { background: rgba(43, 29, 20, 0.85); }
+  .arrow.prev { left: 0; }
+  .arrow.next { right: 0; }
   .count { text-align: center; font-size: 11px; letter-spacing: 0.2em; color: var(--muted); margin-top: 18px; }
 
   .thumbs { display: flex; justify-content: center; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
   .thumbs button {
     width: 56px; aspect-ratio: 4 / 5; border: none; padding: 0; cursor: pointer;
-    background: #eee; opacity: 0.4; transition: opacity 0.2s;
+    background: #3a281c; opacity: 0.4; transition: opacity 0.2s;
   }
   .thumbs button.on { opacity: 1; outline: 1px solid var(--ink); outline-offset: 3px; }
   .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -94,11 +88,10 @@
     .topbar span:last-child { display: none; }
     .topbar { justify-content: center; }
     nav ul { gap: 6px 18px; }
-    .arrow { position: absolute; top: 40%; z-index: 2; font-size: 34px; padding: 10px;
-             background: rgba(255,255,255,0.75); }
-    .arrow.prev { left: 0; }
-    .arrow.next { right: 0; }
-    .thumbs { gap: 8px; }
+    .board { padding: 14px 0 28px; }
+    .frame { width: 100%; }
+    .arrow { font-size: 34px; padding: 10px 12px; }
+    .thumbs { gap: 8px; padding: 0 16px; }
     .thumbs button { width: 46px; }
   }
 </style>
@@ -124,13 +117,10 @@
 <main class="board">
   <h2>The Kirk Board</h2>
   <div class="stage">
-    <button class="arrow prev" aria-label="Previous Kirk">&#8249;</button>
-    <div class="frame" id="frame"></div>
-    <button class="arrow next" aria-label="Next Kirk">&#8250;</button>
-  </div>
-  <div class="caption">
-    <div class="name" id="name"></div>
-    <div class="role" id="role"></div>
+    <div class="frame" id="frame">
+      <button class="arrow prev" aria-label="Previous Kirk">&#8249;</button>
+      <button class="arrow next" aria-label="Next Kirk">&#8250;</button>
+    </div>
   </div>
   <div class="count" id="count"></div>
   <div class="thumbs" id="thumbs"></div>
@@ -140,14 +130,14 @@
 
 <script>
   const kirks = [
-    { name: "Yuvi Grewal", role: "Jock Kirk", img: "yuvi.jpg", pos: "center 30%",
-      alt: "Yuvi Grewal smiling in a black t-shirt against a gray backdrop" },
-    { name: "Antonio Andrés Rosello", role: "Suave Kirk", img: "antonio.jpg", pos: "center 25%",
-      alt: "Antonio Andrés Rosello smiling in an open black shirt in a warmly lit bar" },
-    { name: "Garrett Avey", role: "Tormented Kirk", img: "garrett.jpg", pos: "center 30%",
-      alt: "Garrett Avey in a chambray button-up against a white brick wall" },
     { name: "Hugh Brockington", role: "Demon Kirk", img: "hugh.jpg", pos: "center 25%",
       alt: "Hugh Brockington smiling in a brown leather jacket over a gray hoodie" },
+    { name: "Garrett Avey", role: "Tormented Kirk", img: "garrett.jpg", pos: "center 30%",
+      alt: "Garrett Avey in a chambray button-up against a white brick wall" },
+    { name: "Antonio Andrés Rosello", role: "Suave Kirk", img: "antonio.jpg", pos: "center 25%",
+      alt: "Antonio Andrés Rosello smiling in an open black shirt in a warmly lit bar" },
+    { name: "Yuvi Grewal", role: "Jock Kirk", img: "yuvi.jpg", pos: "center 30%",
+      alt: "Yuvi Grewal smiling in a black t-shirt against a gray backdrop" },
     { name: "Jeris DuPree", role: "Dashing Kirk", img: "jeris.jpg", pos: "center 15%",
       alt: "Jeris DuPree taking a mirror selfie in a rust corduroy shirt, silk neck scarf and patterned flared pants" }
   ];
@@ -174,8 +164,6 @@
     current = (i + kirks.length) % kirks.length;
     frame.querySelectorAll("img").forEach((img, j) => img.classList.toggle("show", j === current));
     thumbs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === current));
-    document.getElementById("name").textContent = kirks[current].name;
-    document.getElementById("role").textContent = kirks[current].role;
     document.getElementById("count").textContent =
       String(current + 1).padStart(2, "0") + " / " + String(kirks.length).padStart(2, "0");
   }
